@@ -1,9 +1,9 @@
-import { useState, useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
 import './App.css'
 
 function AppleLogo() {
   return (
-    <svg className="menu-bar-apple" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+    <svg className="menu-bar-apple" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
     </svg>
   )
@@ -139,7 +139,7 @@ function App() {
       {/* 菜单栏 macOS 15 */}
       <header className="menu-bar">
         <div className="menu-bar-left">
-          <span className="menu-bar-apple" aria-hidden>
+          <span className="menu-bar-apple" aria-hidden="true">
             <AppleLogo />
           </span>
           <span className="menu-bar-app-name">Finder</span>
@@ -152,17 +152,17 @@ function App() {
         </div>
         <div className="menu-bar-right">
           <span className="menu-bar-status" title="控制中心" aria-label="控制中心">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
               <path d="M2 4h3v3H2V4zm5 0h3v3H7V4zm5 0h3v3h-3V4zM2 9h3v3H2V9zm5 0h3v3H7V9zm5 0h3v3h-3V9z" />
             </svg>
           </span>
           <span className="menu-bar-status" title="Wi‑Fi" aria-label="Wi‑Fi">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
               <path d="M8 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0-9.5C4.69 2.5 1.5 5.69 1.5 9h1A5.5 5.5 0 0 1 8 3.5 5.5 5.5 0 0 1 13.5 9h1c0-3.31-2.69-6-6-6z" />
             </svg>
           </span>
           <span className="menu-bar-status" title="电池" aria-label="电池">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
               <path d="M2 6h11v4H2V6zm1 1v2h9V7H3zm12-2v6h1v1H0V5h16v1h-1z" />
             </svg>
           </span>
@@ -189,10 +189,10 @@ function App() {
             key={win.id}
             className={`window ${activeId === win.id ? 'window-active' : ''} ${dragging?.id === win.id ? 'window-dragging' : ''} ${resizing?.id === win.id ? 'window-resizing' : ''}`}
             style={{
-              left: win.x,
-              top: win.y,
-              width: win.width,
-              height: win.height,
+              left: `${win.x}px`,
+              top: `${win.y}px`,
+              width: `${win.width}px`,
+              height: `${win.height}px`,
             }}
             onMouseDown={() => setActiveId(win.id)}
           >
@@ -218,7 +218,7 @@ function App() {
             </div>
             <div className="window-content">
               <h2>macOS 风格界面</h2>
-              <p>这是一个模仿 macOS 15（Sequoia）设计系统的浏览器界面。</p>
+              <p>这是一个模仿 macOS 15（Sequoia）设计系统的 browser 界面。</p>
               <p>包含：毛玻璃菜单栏、交通灯窗口按钮、桌面图标与 Dock。</p>
             </div>
             {RESIZE_HANDLES.map((handle) => (
